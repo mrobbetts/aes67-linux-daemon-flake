@@ -58,7 +58,14 @@
         };
       };
 
-      pkgs = import nixpkgs { inherit system; overlays = [ overlay ]; };
+      # For the flake's own `packages` output only (the NixOS-module path uses
+      # the host's nixpkgs + config): faac is unfree, permit exactly it.
+      pkgs = import nixpkgs {
+        inherit system;
+        overlays = [ overlay ];
+        config.allowUnfreePredicate = pkg:
+          builtins.elem (nixpkgs.lib.getName pkg) [ "faac" ];
+      };
     in
     {
       overlays.default = overlay;
