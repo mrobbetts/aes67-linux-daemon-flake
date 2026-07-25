@@ -1,0 +1,81 @@
+{
+  "nodes": {
+    "aes67-daemon-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1784931878,
+        "narHash": "sha256-/9ijF+wyUpbGDdbb0FMA/XICQiEBkD9O1YkIhq9ygko=",
+        "owner": "mrobbetts",
+        "repo": "aes67-linux-daemon",
+        "rev": "10031d7262698f94a3b415134729a5a8894c629f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mrobbetts",
+        "ref": "multi-pcm-stage1-personal-rebased",
+        "repo": "aes67-linux-daemon",
+        "type": "github"
+      }
+    },
+    "cpp-httplib-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1668531434,
+        "narHash": "sha256-QUHDApOvfo6Dby6m6+led2WjoetEuNHUfg/IefPzdbA=",
+        "owner": "bondagit",
+        "repo": "cpp-httplib",
+        "rev": "07c6e58951931f8c74de8291ff35a3298fe481c4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bondagit",
+        "repo": "cpp-httplib",
+        "rev": "07c6e58951931f8c74de8291ff35a3298fe481c4",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1784796856,
+        "narHash": "sha256-wWFrV5/Qbm+lyt5x20E/bSbfJiGKMo4RCxZV8cl/WZI=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e2587caef70cea85dd97d7daab492899902dbf5d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "ravenna-alsa-lkm-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1784934903,
+        "narHash": "sha256-iBZd8bjX5WIVCyGIe1XLqm7vVbOt8gWdcgvhKcOXGV8=",
+        "owner": "mrobbetts",
+        "repo": "ravenna-alsa-lkm",
+        "rev": "46b1567726785516a1e881c9f4a212184fabda90",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mrobbetts",
+        "ref": "multi-pcm-stage1-rebased",
+        "repo": "ravenna-alsa-lkm",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "aes67-daemon-src": "aes67-daemon-src",
+        "cpp-httplib-src": "cpp-httplib-src",
+        "nixpkgs": "nixpkgs",
+        "ravenna-alsa-lkm-src": "ravenna-alsa-lkm-src"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
