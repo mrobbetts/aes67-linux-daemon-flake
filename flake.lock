@@ -3,11 +3,11 @@
     "aes67-daemon-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1784931878,
-        "narHash": "sha256-/9ijF+wyUpbGDdbb0FMA/XICQiEBkD9O1YkIhq9ygko=",
+        "lastModified": 1787171111,
+        "narHash": "sha256-StFmXcqq1ciyN2hQt+wlMHily0kPyXn6JIQ/YprPyyA=",
         "owner": "mrobbetts",
         "repo": "aes67-linux-daemon",
-        "rev": "10031d7262698f94a3b415134729a5a8894c629f",
+        "rev": "bd86602a3b0d8c4107c980071cc3b6eb168ad96f",
         "type": "github"
       },
       "original": {
@@ -36,11 +36,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1784796856,
-        "narHash": "sha256-wWFrV5/Qbm+lyt5x20E/bSbfJiGKMo4RCxZV8cl/WZI=",
+        "lastModified": 1787070829,
+        "narHash": "sha256-vXNVDVtvfiQuXthP0NHPFdNvvMTkGpx0UP8oddIWbNk=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "e2587caef70cea85dd97d7daab492899902dbf5d",
+        "rev": "0ae2bc1419c3f345984c2629e72e7a631820fa4d",
         "type": "github"
       },
       "original": {
