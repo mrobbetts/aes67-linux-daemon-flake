@@ -156,7 +156,9 @@ in
               echo "MergingRavennaALSA is not loaded — modprobe it (or reboot) before starting the daemon." >&2
               exit 1
             fi
-            ko=$(find ${kmodPackage} -name 'MergingRavennaALSA.ko*' -print -quit)
+            # .ko, or .ko.xz/.ko.zst when the kernel compresses modules; never
+            # the .ko.cer signing certificate that sits beside it.
+            ko=$(find ${kmodPackage} -name 'MergingRavennaALSA.ko*' ! -name '*.cer' -print -quit)
             built=$(${pkgs.kmod}/bin/modinfo -F srcversion "$ko")
             if [ "$loaded" != "$built" ]; then
               echo "Loaded MergingRavennaALSA srcversion ($loaded) != packaged ($built)." >&2

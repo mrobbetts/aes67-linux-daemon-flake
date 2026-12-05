@@ -1,7 +1,7 @@
 # The MergingRavennaALSA kernel module, built against the kernelPackages set
 # this derivation is called from (the flake overlay extends packagesFor, so a
 # host always gets a module matching its running kernel).
-{ lib, stdenv, kernel, src, version }:
+{ lib, stdenv, kernel, kernelModuleMakeFlags, src, version }:
 
 stdenv.mkDerivation {
   pname = "ravenna-alsa-lkm-${kernel.version}";
@@ -16,13 +16,21 @@ stdenv.mkDerivation {
   # (named after the directory) work.
   setSourceRoot = "sourceRoot=$(echo */driver)";
 
-  makeFlags = [
+  # kernelModuleMakeFlags is what nixpkgs requires every out-of-tree module
+  # build to hand to Kbuild: the toolchain and architecture settings, and the
+  # module signing rule. With it, modules_install signs the module and writes
+  # the MergingRavennaALSA.ko.cer certificate next to it, which the system's
+  # module tree (aggregateModules) merges into modules.cer. Without that file
+  # the system build fails with "cat: updates/MergingRavennaALSA.ko.cer: No
+  # such file or directory".
+  makeFlags = kernelModuleMakeFlags ++ [
     "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
   ];
 
-  installPhase = ''
-    make $makeFlags INSTALL_MOD_PATH="$out" modules_install
-  '';
+  # The stdenv install phase (rather than a hand-written one) so the flags are
+  # passed as nixpkgs intends, whether or not structured attributes are on.
+  installTargets = [ "modules_install" ];
 
   meta = {
     description = "Merging Technologies' ALSA driver implementation of RAVENNA/AES67 (bondagit fork + multi-PCM work)";
